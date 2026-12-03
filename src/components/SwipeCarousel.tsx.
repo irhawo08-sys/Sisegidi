@@ -1,0 +1,260 @@
+
+"use client";
+
+import { useState } from "react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  BriefcaseBusiness,
+  Store,
+  Bike,
+  UserRound,
+  Users,
+  ShieldCheck,
+  HeartHandshake,
+  Wallet,
+  BookOpen,
+  Sparkles,
+} from "lucide-react";
+
+const slides = [
+  {
+    label: "01 / INTRODUCTION",
+    title: "What does it mean to be a worker?",
+    text: "Work happens everywhere. Not just in offices.",
+    detail: "Swipe to understand the different ways people work.",
+    icon: Users,
+    color: "bg-sunshine",
+    number: "01",
+  },
+  {
+    label: "02 / UNDERSTANDING WORK",
+    title: "Who is a worker?",
+    text: "A worker is someone who carries out work or provides a service, often in exchange for income.",
+    detail: "Work can be formal, informal, independent or platform-based.",
+    icon: UserRound,
+    color: "bg-teal/20",
+    number: "02",
+  },
+  {
+    label: "03 / FORMAL EMPLOYMENT",
+    title: "Formal employees",
+    text: "Teachers, bank staff, office employees and many others work for organisations under employment arrangements.",
+    detail: "Their work may involve agreed duties, wages and conditions of employment.",
+    icon: BriefcaseBusiness,
+    color: "bg-coral/15",
+    number: "03",
+  },
+  {
+    label: "04 / INFORMAL WORK",
+    title: "Informal workers",
+    text: "Market traders, mechanics, artisans, hairdressers and many others earn a living outside traditional formal employment.",
+    detail: "Their work is important to families, communities and the economy.",
+    icon: Store,
+    color: "bg-sunshine/30",
+    number: "04",
+  },
+  {
+    label: "05 / PLATFORM WORK",
+    title: "Platform-based workers",
+    text: "Dispatch riders, e-hailing drivers and other workers may find jobs or customers through digital platforms.",
+    detail: "Technology is changing how people find and carry out work.",
+    icon: Bike,
+    color: "bg-teal/20",
+    number: "05",
+  },
+  {
+    label: "06 / SELF-EMPLOYMENT",
+    title: "Self-employed workers",
+    text: "Some people run their own businesses or offer services independently.",
+    detail: "Think of shop owners, freelancers, small business operators and independent service providers.",
+    icon: Wallet,
+    color: "bg-sunshine/25",
+    number: "06",
+  },
+  {
+    label: "07 / DIFFERENT EXPERIENCES",
+    title: "Different jobs. Different experiences.",
+    text: "Workers do not all have the same income, working hours, job security or working conditions.",
+    detail: "Understanding these differences helps us understand the world of work.",
+    icon: Users,
+    color: "bg-coral/15",
+    number: "07",
+  },
+  {
+    label: "08 / RIGHTS AND PROTECTION",
+    title: "Does everyone have the same protection?",
+    text: "Not necessarily. Legal protections can depend on the type of work and the working arrangement.",
+    detail: "But every worker deserves dignity, respect and fair treatment.",
+    icon: ShieldCheck,
+    color: "bg-teal/20",
+    number: "08",
+  },
+  {
+    label: "09 / WHY IT MATTERS",
+    title: "Understand your work.",
+    text: "Knowing your working arrangement can help you understand your responsibilities and the protections available to you.",
+    detail: "The more you understand, the better informed your decisions can be.",
+    icon: BookOpen,
+    color: "bg-sunshine/25",
+    number: "09",
+  },
+  {
+    label: "10 / THE TAKEAWAY",
+    title: "Your work matters.",
+    text: "Whatever you do to earn a living, your contribution matters.",
+    detail: "Understand your work. Know your rights. SiseGidi.",
+    icon: HeartHandshake,
+    color: "bg-coral/15",
+    number: "10",
+  },
+];
+
+export default function SwipeCarousel() {
+  const [current, setCurrent] = useState(0);
+
+  const nextSlide = () => {
+    setCurrent((prev) => Math.min(prev + 1, slides.length - 1));
+  };
+
+  const previousSlide = () => {
+    setCurrent((prev) => Math.max(prev - 1, 0));
+  };
+
+  const slide = slides[current];
+  const Icon = slide.icon;
+
+  return (
+    <section
+      id="swipe-to-understand"
+      className="bg-cream px-6 py-20 sm:px-10 lg:py-24"
+    >
+      <div className="mx-auto max-w-6xl">
+        <div className="mb-10 text-center">
+          <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-sunshine/30 px-4 py-2 text-sm font-bold text-navy">
+            <Sparkles size={16} />
+            SiseGidi learning series
+          </div>
+
+          <h2 className="text-3xl font-extrabold text-navy sm:text-4xl">
+            Swipe to Understand
+          </h2>
+
+          <p className="mx-auto mt-4 max-w-xl text-base leading-7 text-muted sm:text-lg">
+            Important work-related information, explained one
+            slide at a time. Simple, practical and easy to follow.
+          </p>
+        </div>
+
+        <div className="mx-auto max-w-3xl">
+          <div
+            className="relative overflow-hidden rounded-[2rem] bg-white shadow-xl"
+            onTouchStart={(event) => {
+              const startX = event.touches[0].clientX;
+              event.currentTarget.dataset.startX = String(startX);
+            }}
+            onTouchEnd={(event) => {
+              const startX = Number(event.currentTarget.dataset.startX);
+              const endX = event.changedTouches[0].clientX;
+              const difference = startX - endX;
+
+              if (Math.abs(difference) > 50) {
+                if (difference > 0) nextSlide();
+                else previousSlide();
+              }
+            }}
+          >
+            <div className="flex min-h-[390px] flex-col justify-between p-7 sm:min-h-[430px] sm:p-12">
+              <div className="flex items-center justify-between gap-3">
+                <span className="text-xs font-extrabold tracking-widest text-coral">
+                  {slide.label}
+                </span>
+
+                <span className="rounded-full bg-navy/5 px-3 py-1 text-xs font-bold text-navy">
+                  {current + 1} of {slides.length}
+                </span>
+              </div>
+
+              <div className="py-8">
+                <div
+                  className={`mb-8 flex h-20 w-20 items-center justify-center rounded-3xl ${slide.color} text-navy`}
+                >
+                  <Icon size={42} strokeWidth={1.8} />
+                </div>
+
+                <h3 className="max-w-2xl text-3xl font-extrabold leading-tight text-navy sm:text-4xl">
+                  {slide.title}
+                </h3>
+
+                <p className="mt-5 max-w-2xl text-lg leading-8 text-muted">
+                  {slide.text}
+                </p>
+
+                <p className="mt-4 max-w-2xl text-sm font-semibold leading-6 text-navy/70">
+                  {slide.detail}
+                </p>
+              </div>
+
+              <div>
+                <div className="mb-5 h-2 overflow-hidden rounded-full bg-navy/10">
+                  <div
+                    className="h-full rounded-full bg-coral transition-all duration-300"
+                    style={{
+                      width: `${((current + 1) / slides.length) * 100}%`,
+                    }}
+                  />
+                </div>
+
+                <div className="flex items-center justify-between">
+                  <button
+                    onClick={previousSlide}
+                    disabled={current === 0}
+                    aria-label="Previous slide"
+                    className="flex h-11 w-11 items-center justify-center rounded-full border border-navy/15 text-navy transition hover:bg-navy hover:text-white disabled:cursor-not-allowed disabled:opacity-30"
+                  >
+                    <ArrowLeft size={20} />
+                  </button>
+
+                  <span className="text-xs font-bold text-muted">
+                    SWIPE TO EXPLORE
+                  </span>
+
+                  <button
+                    onClick={nextSlide}
+                    disabled={current === slides.length - 1}
+                    aria-label="Next slide"
+                    className="flex h-11 w-11 items-center justify-center rounded-full bg-coral text-white transition hover:bg-coral-dark disabled:cursor-not-allowed disabled:opacity-30"
+                  >
+                    <ArrowRight size={20} />
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-6 flex flex-wrap justify-center gap-2">
+            {slides.map((item, index) => (
+              <button
+                key={item.number}
+                onClick={() => setCurrent(index)}
+                aria-label={`Go to slide ${index + 1}`}
+                aria-current={current === index ? "step" : undefined}
+                className={`h-2.5 rounded-full transition-all ${
+                  current === index
+                    ? "w-8 bg-coral"
+                    : "w-2.5 bg-navy/20 hover:bg-navy/40"
+                }`}
+              />
+            ))}
+          </div>
+
+          <p className="mt-5 text-center text-sm text-muted">
+            {current === slides.length - 1
+              ? "You've reached the end. Keep learning with SiseGidi!"
+              : "Swipe left or use the arrows to continue."}
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}
