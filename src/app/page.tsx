@@ -1,7 +1,7 @@
 
+import Image from "next/image";
 import {
   ArrowRight,
-  Bike,
   BookOpen,
   BriefcaseBusiness,
   Bus,
@@ -84,50 +84,13 @@ const resources = [
   },
 ];
 
-const workerTypes = [
-  {
-    icon: Bus,
-    label: "Transport workers",
-    detail: "Drivers and conductors",
-    color: "bg-sunshine",
-    position: "rotate-[-4deg]",
-  },
-  {
-    icon: Bike,
-    label: "Delivery workers",
-    detail: "Dispatch and platform riders",
-    color: "bg-teal",
-    position: "rotate-[4deg]",
-  },
-  {
-    icon: Store,
-    label: "Market workers",
-    detail: "Traders and street vendors",
-    color: "bg-coral",
-    position: "rotate-[3deg]",
-  },
-  {
-    icon: Hammer,
-    label: "Artisans",
-    detail: "Technicians and skilled workers",
-    color: "bg-[#A9C8E8]",
-    position: "rotate-[-3deg]",
-  },
-  {
-    icon: BriefcaseBusiness,
-    label: "Office workers",
-    detail: "Employees and professionals",
-    color: "bg-sunshine",
-    position: "rotate-[2deg]",
-  },
-];
-
 export default function Home() {
   return (
     <div className="overflow-hidden bg-cream text-ink">
       {/* HERO */}
       <section className="relative">
         <div className="mx-auto grid max-w-7xl items-center gap-14 px-6 py-20 sm:px-10 lg:grid-cols-2 lg:gap-16 lg:py-28">
+
           <div className="animate-fadeUp">
             <div className="mb-6 inline-flex items-center gap-2 rounded-full bg-sunshine/30 px-4 py-2 text-sm font-semibold text-navy">
               <Sparkles size={16} />
@@ -169,56 +132,20 @@ export default function Home() {
             </p>
           </div>
 
-          {/* WORKER COLLAGE */}
+          {/* SISEGIDI WORKER ILLUSTRATION */}
           <div className="relative mx-auto w-full max-w-lg animate-fadeIn">
             <div className="absolute -left-5 top-10 h-28 w-28 rounded-full bg-sunshine/60 blur-2xl" />
             <div className="absolute -right-4 bottom-10 h-36 w-36 rounded-full bg-teal/50 blur-2xl" />
 
-            <div className="relative rounded-[2.5rem] bg-navy p-5 shadow-2xl sm:p-7">
-              <div className="mb-6 flex items-center justify-between">
-                <span className="text-sm font-bold uppercase tracking-widest text-white/70">
-                  Every worker counts
-                </span>
-                <Sparkles className="text-sunshine" size={22} />
-              </div>
-
-              <div className="grid grid-cols-2 gap-4">
-                {workerTypes.map((worker, index) => {
-                  const Icon = worker.icon;
-
-                  return (
-                    <div
-                      key={worker.label}
-                      className={`${worker.color} ${worker.position} flex min-h-44 flex-col justify-between rounded-3xl p-4 shadow-lg transition duration-300 hover:rotate-0 hover:scale-105 sm:min-h-48 sm:p-5`}
-                      style={{
-                        animationDelay: `${index * 120}ms`,
-                      }}
-                    >
-                      <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white/70 text-navy">
-                        <Icon size={30} strokeWidth={1.8} />
-                      </div>
-
-                      <div>
-                        <h2 className="text-lg font-extrabold leading-tight text-navy">
-                          {worker.label}
-                        </h2>
-                        <p className="mt-1 text-xs font-medium text-navy/75">
-                          {worker.detail}
-                        </p>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-
-              <div className="mt-6 rounded-2xl bg-white/10 px-5 py-4 text-center">
-                <p className="text-lg font-bold text-white">
-                  Different jobs. Shared dignity.
-                </p>
-                <p className="mt-1 text-sm text-white/70">
-                  Everyone deserves to understand their rights.
-                </p>
-              </div>
+            <div className="relative overflow-hidden rounded-[2.5rem] bg-white p-3 shadow-2xl sm:p-5">
+              <Image
+                src="/images/sisegidi-workers.png"
+                alt="Illustration representing different categories of workers"
+                width={800}
+                height={800}
+                priority
+                className="h-auto w-full rounded-[2rem] object-contain"
+              />
             </div>
 
             <div className="absolute -bottom-5 -right-3 animate-float rounded-2xl bg-sunshine px-5 py-3 shadow-lg">
@@ -227,6 +154,7 @@ export default function Home() {
               </p>
             </div>
           </div>
+
         </div>
       </section>
 
