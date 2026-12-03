@@ -139,7 +139,7 @@ export default function Home() {
 
             <div className="relative overflow-hidden rounded-[2.5rem] bg-white p-3 shadow-2xl sm:p-5">
               <Image
-                src="/images/sisegidi-workers.png"
+                src="/images/sisegidi-workers..png"
                 alt="Illustration representing different categories of workers"
                 width={800}
                 height={800}
