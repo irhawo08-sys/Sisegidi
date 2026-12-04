@@ -1,539 +1,653 @@
 
+"use client";
+
+import { useRef, useState, type TouchEvent } from "react";
 import Image from "next/image";
 import {
+  ArrowLeft,
   ArrowRight,
   BookOpen,
   BriefcaseBusiness,
   Bus,
   FileText,
-  Hammer,
   HeartHandshake,
   ShieldCheck,
   Sparkles,
   Store,
   Users,
   Wallet,
+  Bike,
+  HardHat,
 } from "lucide-react";
 
 const topics = [
   {
-    icon: FileText,
-    title: "Employment rights",
+    icon: BriefcaseBusiness,
+    title: "Employment Rights",
     description:
-      "Understand employment contracts, working hours, leave and your rights at work.",
-    color: "bg-coral/15",
+      "Understand basic rights at work, employment agreements, working hours and fair treatment.",
+    color: "bg-[#E9F2FF]",
   },
   {
     icon: Wallet,
-    title: "Pay and benefits",
+    title: "Pay and Benefits",
     description:
-      "Learn about wages, deductions, benefits and fair compensation.",
-    color: "bg-sunshine/25",
+      "Learn about wages, salary arrangements, leave, benefits and what fair pay should look like.",
+    color: "bg-[#FFF1E8]",
   },
   {
     icon: ShieldCheck,
-    title: "Social protection",
+    title: "Social Protection",
     description:
-      "Explore pensions, insurance and ways to protect your future.",
-    color: "bg-teal/20",
-  },
-  {
-    icon: BookOpen,
-    title: "Workplace safety",
-    description:
-      "Understand workplace risks, safe working conditions and your wellbeing.",
-    color: "bg-navy/10",
+      "Explore insurance, pensions and other ways workers can protect themselves against life's risks.",
+    color: "bg-[#E5F5EF]",
   },
   {
     icon: HeartHandshake,
-    title: "Fair treatment",
+    title: "Fair Treatment",
     description:
-      "Learn about dignity, respect, equality and fairness at work.",
-    color: "bg-coral/15",
+      "Learn about dignity, respect, equality and fair treatment in different workplaces.",
+    color: "bg-[#FFF5D9]",
+  },
+  {
+    icon: HardHat,
+    title: "Workplace Safety",
+    description:
+      "Understand workplace risks and the importance of safe and healthy working conditions.",
+    color: "bg-[#FCE9ED]",
   },
   {
     icon: Users,
-    title: "Different kinds of work",
+    title: "Different Kinds of Work",
     description:
-      "Explore formal employment, informal work and platform-based jobs.",
-    color: "bg-teal/20",
+      "Explore the realities of formal, informal, self-employed and platform-based work.",
+    color: "bg-[#EDEBFF]",
   },
 ];
 
 const resources = [
   {
-    icon: FileText,
-    title: "Understanding employment contracts",
-    description:
-      "What should you look out for before accepting a job?",
-    color: "bg-coral/15",
-  },
-  {
-    icon: ShieldCheck,
-    title: "Insurance and pensions",
-    description:
-      "A simple introduction to protecting yourself financially.",
-    color: "bg-teal/20",
-  },
-  {
     icon: BookOpen,
-    title: "What is decent work?",
+    title: "Easy-to-Understand Guides",
     description:
-      "Understand what decent work means and why it matters.",
-    color: "bg-sunshine/25",
+      "Simple explanations to help you understand your rights and responsibilities at work.",
+  },
+  {
+    icon: FileText,
+    title: "Helpful Information",
+    description:
+      "Practical information about employment, pay, social protection and workplace safety.",
+  },
+  {
+    icon: Sparkles,
+    title: "Learning Materials",
+    description:
+      "Explore useful materials designed to make workplace information easier to understand.",
+  },
+];
+
+const workerTypes = [
+  {
+    icon: Bus,
+    title: "Transport Workers",
+    description: "Commercial drivers and other transport workers.",
+  },
+  {
+    icon: Bike,
+    title: "Delivery Workers",
+    description: "Dispatch riders and platform-based delivery workers.",
+  },
+  {
+    icon: Store,
+    title: "Market and Small Business Workers",
+    description: "Traders, sellers and people working in small businesses.",
+  },
+  {
+    icon: HardHat,
+    title: "Artisans and Skilled Workers",
+    description: "Mechanics, technicians, builders and other skilled workers.",
+  },
+  {
+    icon: BriefcaseBusiness,
+    title: "Office and Other Workers",
+    description: "Employees and people working in different organisations.",
   },
 ];
 
 const carouselSlides = [
   {
     number: "01",
-    category: "INTRODUCTION",
-    title: "What does it mean to be a worker?",
-    text: "Work happens everywhere. Not just in offices.",
-    detail: "Swipe to understand the different ways people work.",
-    icon: Users,
-    color: "bg-sunshine",
+    category: "Understanding Work",
+    title: "Work is more than having a job.",
+    text: "People work in different ways. Some work in offices, some run businesses, while others work on the streets, in markets or through digital platforms.",
+    detail: "Every worker deserves to understand the conditions surrounding their work.",
+    icon: BriefcaseBusiness,
+    color: "bg-[#E9F2FF]",
   },
   {
     number: "02",
-    category: "UNDERSTANDING WORK",
-    title: "Who is a worker?",
-    text: "A worker is someone who carries out work or provides a service, often in exchange for income.",
-    detail: "Work can be formal, informal, independent or platform-based.",
-    icon: Users,
-    color: "bg-teal/20",
+    category: "Employment Rights",
+    title: "Know what you are agreeing to.",
+    text: "An employment agreement helps explain important things such as your duties, working hours, pay and other conditions of employment.",
+    detail: "Understand your terms before accepting a job.",
+    icon: FileText,
+    color: "bg-[#FFF1E8]",
   },
   {
     number: "03",
-    category: "FORMAL EMPLOYMENT",
-    title: "Formal employees",
-    text: "Teachers, bank staff, office employees and many others work for organisations under employment arrangements.",
-    detail: "Their work may involve agreed duties, wages and conditions of employment.",
-    icon: BriefcaseBusiness,
-    color: "bg-coral/15",
+    category: "Pay and Benefits",
+    title: "Your work has value.",
+    text: "Workers should understand how their pay is determined, when they should receive it and what benefits may apply to their work.",
+    detail: "Clear information helps workers make informed decisions.",
+    icon: Wallet,
+    color: "bg-[#E5F5EF]",
   },
   {
     number: "04",
-    category: "INFORMAL WORK",
-    title: "Informal workers",
-    text: "Market traders, mechanics, artisans, hairdressers and many others earn a living outside traditional formal employment.",
-    detail: "Their work is important to families, communities and the economy.",
-    icon: Store,
-    color: "bg-sunshine/30",
+    category: "Fair Treatment",
+    title: "Respect matters at work.",
+    text: "A workplace should not be a place where people are treated unfairly, humiliated or denied their dignity.",
+    detail: "Fair treatment is an important part of decent work.",
+    icon: HeartHandshake,
+    color: "bg-[#FFF5D9]",
   },
   {
     number: "05",
-    category: "PLATFORM WORK",
-    title: "Platform-based workers",
-    text: "Dispatch riders, e-hailing drivers and other workers may find jobs or customers through digital platforms.",
-    detail: "Technology is changing how people find and carry out work.",
-    icon: Bus,
-    color: "bg-teal/20",
+    category: "Workplace Safety",
+    title: "Safety should not be ignored.",
+    text: "Every kind of work can come with risks. Understanding those risks is an important step towards safer working conditions.",
+    detail: "A safe working environment benefits everyone.",
+    icon: ShieldCheck,
+    color: "bg-[#FCE9ED]",
   },
   {
     number: "06",
-    category: "SELF-EMPLOYMENT",
-    title: "Self-employed workers",
-    text: "Some people run their own businesses or offer services independently.",
-    detail: "Think of shop owners, freelancers, small business operators and independent service providers.",
-    icon: Wallet,
-    color: "bg-sunshine/25",
+    category: "Social Protection",
+    title: "Think beyond today's income.",
+    text: "Illness, accidents and old age can affect a person's ability to earn. Social protection can help workers prepare for some of these situations.",
+    detail: "Insurance and pensions are examples of social protection.",
+    icon: ShieldCheck,
+    color: "bg-[#EDEBFF]",
   },
   {
     number: "07",
-    category: "DIFFERENT EXPERIENCES",
-    title: "Different jobs. Different experiences.",
-    text: "Workers do not all have the same income, working hours, job security or working conditions.",
-    detail: "Understanding these differences helps us understand the world of work.",
-    icon: Users,
-    color: "bg-coral/15",
+    category: "Insurance",
+    title: "Protection can make a difference.",
+    text: "Insurance arrangements can help reduce the financial burden of certain unexpected events, depending on the cover provided.",
+    detail: "Always understand what a policy covers and its conditions.",
+    icon: HeartHandshake,
+    color: "bg-[#E5F5EF]",
   },
   {
     number: "08",
-    category: "RIGHTS AND PROTECTION",
-    title: "Does everyone have the same protection?",
-    text: "Not necessarily. Legal protections can depend on the type of work and the working arrangement.",
-    detail: "But every worker deserves dignity, respect and fair treatment.",
-    icon: ShieldCheck,
-    color: "bg-teal/20",
+    category: "Pensions",
+    title: "The future deserves attention too.",
+    text: "A pension is one way workers can prepare for income needs after they stop working.",
+    detail: "Learn about the pension arrangements available to you.",
+    icon: Wallet,
+    color: "bg-[#FFF1E8]",
   },
   {
     number: "09",
-    category: "WHY IT MATTERS",
-    title: "Understand your work.",
-    text: "Knowing your working arrangement can help you understand your responsibilities and the protections available to you.",
-    detail: "The more you understand, the better informed your decisions can be.",
-    icon: BookOpen,
-    color: "bg-sunshine/25",
+    category: "Informal and Platform Work",
+    title: "Different jobs, important questions.",
+    text: "Being self-employed or working through a digital platform does not make questions about safety, income and protection less important.",
+    detail: "All workers should be able to access useful information.",
+    icon: Bike,
+    color: "bg-[#E9F2FF]",
   },
   {
     number: "10",
-    category: "THE TAKEAWAY",
-    title: "Your work matters.",
-    text: "Whatever you do to earn a living, your contribution matters.",
-    detail: "Understand your work. Know your rights. SiseGidi.",
-    icon: HeartHandshake,
-    color: "bg-coral/15",
+    category: "Worker Awareness",
+    title: "Knowledge helps you make informed choices.",
+    text: "Understanding your work and the options available to you can help you ask better questions and make more informed decisions.",
+    detail: "That is why SiseGidi exists.",
+    icon: Sparkles,
+    color: "bg-[#FFF5D9]",
   },
 ];
 
 export default function Home() {
-  return (
-    <div className="overflow-hidden bg-cream text-ink">
-      {/* HERO */}
-      <section className="relative">
-        <div className="mx-auto grid max-w-7xl items-center gap-14 px-6 py-20 sm:px-10 lg:grid-cols-2 lg:gap-16 lg:py-28">
-          <div className="animate-fadeUp">
-            <div className="mb-6 inline-flex items-center gap-2 rounded-full bg-sunshine/30 px-4 py-2 text-sm font-semibold text-navy">
-              <Sparkles size={16} />
-              A resource for every worker
-            </div>
+  const [activeSlide, setActiveSlide] = useState(0);
+  const touchStartX = useRef<number | null>(null);
 
-            <h1 className="max-w-2xl text-5xl font-extrabold leading-[1.08] text-navy sm:text-6xl lg:text-7xl">
+  const nextSlide = () => {
+    setActiveSlide((current) =>
+      current === carouselSlides.length - 1 ? 0 : current + 1
+    );
+  };
+
+  const previousSlide = () => {
+    setActiveSlide((current) =>
+      current === 0 ? carouselSlides.length - 1 : current - 1
+    );
+  };
+
+  const handleTouchStart = (event: TouchEvent<HTMLDivElement>) => {
+    touchStartX.current = event.changedTouches[0]?.clientX ?? null;
+  };
+
+  const handleTouchEnd = (event: TouchEvent<HTMLDivElement>) => {
+    if (touchStartX.current === null) return;
+
+    const touchEndX = event.changedTouches[0]?.clientX ?? touchStartX.current;
+    const difference = touchStartX.current - touchEndX;
+
+    if (difference > 50) {
+      nextSlide();
+    } else if (difference < -50) {
+      previousSlide();
+    }
+
+    touchStartX.current = null;
+  };
+
+  return (
+    <main className="overflow-hidden bg-[#FFFDF8] text-[#142B3B]">
+      {/* HERO SECTION */}
+      <section className="relative overflow-hidden bg-[#F1F6F3] px-6 py-16 md:px-12 lg:px-20 lg:py-24">
+        <div className="mx-auto grid max-w-7xl items-center gap-12 md:grid-cols-2">
+          <div>
+            <span className="mb-6 inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-semibold text-[#168B80] shadow-sm">
+              <Sparkles size={16} />
+              Welcome to SiseGidi
+            </span>
+
+            <h1 className="max-w-xl text-4xl font-extrabold leading-tight tracking-tight md:text-6xl">
               Work matters.
-              <span className="mt-2 block text-coral">
+              <span className="block text-[#168B80]">
                 Know your rights.
               </span>
             </h1>
 
-            <p className="mt-7 max-w-xl text-lg leading-8 text-muted">
-              Whether you work in an office, drive a bus, deliver
-              packages, sell in a market or practise a trade,
-              understanding your rights and protections matters.
+            <p className="mt-6 max-w-lg text-lg leading-8 text-[#53636B]">
+              Whether you work in an office, run a business, sell in a market
+              or work through a digital platform, understanding your work
+              matters.
             </p>
 
-            <div className="mt-9 flex flex-wrap gap-4">
+            <div className="mt-8 flex flex-wrap gap-4">
               <a
                 href="#topics"
-                className="inline-flex items-center gap-2 rounded-full bg-coral px-7 py-4 font-bold text-white shadow-lg shadow-coral/20 transition duration-300 hover:-translate-y-1 hover:bg-coral-dark"
+                className="inline-flex items-center gap-2 rounded-full bg-[#168B80] px-7 py-4 font-bold text-white transition hover:bg-[#116F67]"
               >
-                Start exploring
+                Explore your rights
                 <ArrowRight size={18} />
               </a>
 
               <a
                 href="#about"
-                className="inline-flex items-center gap-2 rounded-full border-2 border-navy/15 px-7 py-4 font-bold text-navy transition duration-300 hover:bg-navy hover:text-white"
+                className="inline-flex items-center gap-2 rounded-full border border-[#168B80] px-7 py-4 font-bold text-[#168B80] transition hover:bg-white"
               >
-                About SiseGidi
+                Learn about us
               </a>
             </div>
+          </div>
 
-            <p className="mt-8 text-sm font-medium text-muted">
-              Free information. Simple explanations. For all workers.
+          <div className="relative mx-auto w-full max-w-[520px]">
+            <div className="absolute -right-5 -top-5 h-28 w-28 rounded-full bg-[#F6C85F] opacity-70 blur-2xl" />
+            <div className="absolute -bottom-5 -left-5 h-28 w-28 rounded-full bg-[#168B80] opacity-20 blur-2xl" />
+
+            <Image
+              src="/images/sisegidi-workers..png"
+              alt="Illustration representing different categories of workers"
+              width={800}
+              height={800}
+              priority
+              className="relative h-auto w-full rounded-[2rem] object-contain"
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* WELCOME / ABOUT SECTION */}
+      <section id="about" className="px-6 py-20 md:px-12 lg:px-20">
+        <div className="mx-auto max-w-4xl text-center">
+          <span className="text-sm font-bold uppercase tracking-[0.2em] text-[#168B80]">
+            About SiseGidi
+          </span>
+
+          <h2 className="mt-4 text-3xl font-extrabold leading-tight md:text-4xl">
+            Making workplace information easier to understand.
+          </h2>
+
+          <p className="mx-auto mt-6 max-w-3xl text-lg leading-8 text-[#647078]">
+            SiseGidi is a worker-focused information platform created to make
+            useful knowledge about work more accessible. We share simple
+            explanations about employment rights, fair treatment, pay,
+            workplace safety and social protection.
+          </p>
+
+          <p className="mx-auto mt-4 max-w-3xl text-lg leading-8 text-[#647078]">
+            Our goal is simple: help people understand their work, know the
+            questions to ask and make informed decisions.
+          </p>
+        </div>
+      </section>
+
+      {/* WORKER GROUPS */}
+      <section className="bg-[#F5F7F3] px-6 py-20 md:px-12 lg:px-20">
+        <div className="mx-auto max-w-7xl">
+          <div className="mx-auto mb-12 max-w-2xl text-center">
+            <span className="text-sm font-bold uppercase tracking-[0.2em] text-[#168B80]">
+              Different kinds of work
+            </span>
+
+            <h2 className="mt-4 text-3xl font-extrabold md:text-4xl">
+              Every worker matters.
+            </h2>
+
+            <p className="mt-4 leading-7 text-[#647078]">
+              Work takes different forms. SiseGidi shares information that
+              speaks to workers across different sectors and occupations.
             </p>
           </div>
 
-          {/* WORKER ILLUSTRATION */}
-          <div className="relative mx-auto w-full max-w-lg animate-fadeIn">
-            <div className="absolute -left-5 top-10 h-28 w-28 rounded-full bg-sunshine/60 blur-2xl" />
-            <div className="absolute -right-4 bottom-10 h-36 w-36 rounded-full bg-teal/50 blur-2xl" />
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
+            {workerTypes.map((worker) => {
+              const Icon = worker.icon;
 
-            <div className="relative overflow-hidden rounded-[2.5rem] bg-white p-3 shadow-2xl sm:p-5">
-              <Image
-                src="/images/sisegidi-workers..png"
-                alt="Illustration representing different categories of workers"
-                width={800}
-                height={800}
-                priority
-                className="h-auto w-full rounded-[2rem] object-contain"
-              />
+              return (
+                <article
+                  key={worker.title}
+                  className="rounded-3xl border border-[#E8EDE8] bg-white p-6 transition duration-300 hover:-translate-y-1 hover:shadow-lg"
+                >
+                  <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#E5F5EF] text-[#168B80]">
+                    <Icon size={27} />
+                  </div>
+
+                  <h3 className="text-lg font-bold">{worker.title}</h3>
+
+                  <p className="mt-3 text-sm leading-6 text-[#647078]">
+                    {worker.description}
+                  </p>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* SWIPE TO UNDERSTAND CAROUSEL */}
+      <section className="px-6 py-20 md:px-12 lg:px-20">
+        <div className="mx-auto max-w-5xl">
+          <div className="mb-10 text-center">
+            <span className="text-sm font-bold uppercase tracking-[0.2em] text-[#168B80]">
+              A little knowledge goes a long way
+            </span>
+
+            <h2 className="mt-4 text-3xl font-extrabold md:text-4xl">
+              Swipe to Understand
+            </h2>
+
+            <p className="mt-4 text-[#647078]">
+              Explore important things to know about work.
+            </p>
+          </div>
+
+          <div
+            className="overflow-hidden rounded-[2rem]"
+            onTouchStart={handleTouchStart}
+            onTouchEnd={handleTouchEnd}
+            style={{ touchAction: "pan-y" }}
+          >
+            <div
+              className="flex transition-transform duration-500 ease-in-out"
+              style={{
+                transform: `translateX(-${activeSlide * 100}%)`,
+              }}
+              aria-live="polite"
+            >
+              {carouselSlides.map((slide) => {
+                const Icon = slide.icon;
+
+                return (
+                  <article
+                    key={slide.number}
+                    className="w-full shrink-0 px-1"
+                  >
+                    <div
+                      className={`flex min-h-[420px] flex-col justify-between rounded-[2rem] ${slide.color} p-8 md:min-h-[370px] md:p-12`}
+                    >
+                      <div>
+                        <div className="flex items-center justify-between gap-4">
+                          <span className="rounded-full bg-white/80 px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#168B80]">
+                            {slide.category}
+                          </span>
+
+                          <span className="text-sm font-bold text-[#647078]">
+                            {slide.number} / 10
+                          </span>
+                        </div>
+
+                        <div className="mt-8 grid items-center gap-8 md:grid-cols-[1fr_180px]">
+                          <div>
+                            <h3 className="max-w-xl text-3xl font-extrabold leading-tight md:text-4xl">
+                              {slide.title}
+                            </h3>
+
+                            <p className="mt-5 max-w-xl leading-8 text-[#53636B]">
+                              {slide.text}
+                            </p>
+                          </div>
+
+                          <div className="mx-auto flex h-36 w-36 items-center justify-center rounded-full bg-white/80 text-[#168B80] md:h-40 md:w-40">
+                            <Icon size={70} strokeWidth={1.5} />
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="mt-8 rounded-2xl bg-white/70 p-5">
+                        <p className="text-sm font-semibold leading-6 text-[#53636B]">
+                          {slide.detail}
+                        </p>
+                      </div>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* CAROUSEL CONTROLS */}
+          <div className="mt-7 flex items-center justify-between gap-4">
+            <button
+              type="button"
+              onClick={previousSlide}
+              aria-label="Previous slide"
+              className="flex h-12 w-12 items-center justify-center rounded-full border border-[#DCE6E1] bg-white text-[#168B80] transition hover:bg-[#E5F5EF]"
+            >
+              <ArrowLeft size={21} />
+            </button>
+
+            <div className="flex flex-wrap items-center justify-center gap-2">
+              {carouselSlides.map((slide, index) => (
+                <button
+                  key={slide.number}
+                  type="button"
+                  onClick={() => setActiveSlide(index)}
+                  aria-label={`Go to slide ${index + 1}`}
+                  aria-current={activeSlide === index ? "true" : undefined}
+                  className={`h-2.5 rounded-full transition-all duration-300 ${
+                    activeSlide === index
+                      ? "w-8 bg-[#168B80]"
+                      : "w-2.5 bg-[#CBD8D1] hover:bg-[#168B80]"
+                  }`}
+                />
+              ))}
             </div>
 
-            <div className="absolute -bottom-5 -right-3 animate-float rounded-2xl bg-sunshine px-5 py-3 shadow-lg">
-              <p className="text-sm font-extrabold text-navy">
-                Knowledge is protection!
+            <button
+              type="button"
+              onClick={nextSlide}
+              aria-label="Next slide"
+              className="flex h-12 w-12 items-center justify-center rounded-full bg-[#168B80] text-white transition hover:bg-[#116F67]"
+            >
+              <ArrowRight size={21} />
+            </button>
+          </div>
+
+          <p className="mt-5 text-center text-sm text-[#89949A]">
+            Swipe left or right to explore, or use the arrows.
+          </p>
+        </div>
+      </section>
+
+      {/* TOPICS SECTION */}
+      <section id="topics" className="bg-[#F5F7F3] px-6 py-20 md:px-12 lg:px-20">
+        <div className="mx-auto max-w-7xl">
+          <div className="mb-12 max-w-2xl">
+            <span className="text-sm font-bold uppercase tracking-[0.2em] text-[#168B80]">
+              Explore our topics
+            </span>
+
+            <h2 className="mt-4 text-3xl font-extrabold md:text-4xl">
+              What would you like to understand?
+            </h2>
+
+            <p className="mt-4 leading-7 text-[#647078]">
+              Explore important workplace topics explained in simple and
+              practical language.
+            </p>
+          </div>
+
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {topics.map((topic) => {
+              const Icon = topic.icon;
+
+              return (
+                <article
+                  key={topic.title}
+                  className="rounded-3xl border border-[#E8EDE8] bg-white p-7 transition duration-300 hover:-translate-y-1 hover:shadow-lg"
+                >
+                  <div
+                    className={`mb-6 flex h-14 w-14 items-center justify-center rounded-2xl ${topic.color} text-[#168B80]`}
+                  >
+                    <Icon size={28} />
+                  </div>
+
+                  <h3 className="text-xl font-bold">{topic.title}</h3>
+
+                  <p className="mt-3 leading-7 text-[#647078]">
+                    {topic.description}
+                  </p>
+
+                  <a
+                    href="#resources"
+                    className="mt-6 inline-flex items-center gap-2 font-bold text-[#168B80] hover:text-[#116F67]"
+                  >
+                    Explore resources
+                    <ArrowRight size={17} />
+                  </a>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* SOCIAL PROTECTION SECTION */}
+      <section
+        id="social-protection"
+        className="px-6 py-20 md:px-12 lg:px-20"
+      >
+        <div className="mx-auto grid max-w-7xl items-center gap-12 rounded-[2rem] bg-[#153B46] p-8 text-white md:grid-cols-2 md:p-14">
+          <div>
+            <span className="text-sm font-bold uppercase tracking-[0.2em] text-[#F6C85F]">
+              Looking beyond today
+            </span>
+
+            <h2 className="mt-5 text-3xl font-extrabold leading-tight md:text-4xl">
+              Your well-being matters, today and tomorrow.
+            </h2>
+
+            <p className="mt-6 leading-8 text-[#D6E2E2]">
+              Workers may face unexpected challenges such as illness,
+              accidents or reduced income as they grow older. Social
+              protection arrangements can help provide support against
+              certain risks.
+            </p>
+
+            <p className="mt-4 leading-8 text-[#D6E2E2]">
+              Understanding options such as insurance and pensions is an
+              important step towards making informed decisions about your
+              future.
+            </p>
+
+            <a
+              href="#topics"
+              className="mt-8 inline-flex items-center gap-2 rounded-full bg-[#F6C85F] px-6 py-3 font-bold text-[#153B46] transition hover:bg-[#F9D77F]"
+            >
+              Learn more
+              <ArrowRight size={18} />
+            </a>
+          </div>
+
+          <div className="grid gap-5 sm:grid-cols-2">
+            <div className="rounded-3xl bg-white/10 p-7">
+              <ShieldCheck size={38} className="text-[#F6C85F]" />
+              <h3 className="mt-5 text-xl font-bold">Insurance</h3>
+              <p className="mt-3 leading-7 text-[#D6E2E2]">
+                Learn how insurance can help protect against certain
+                unexpected financial risks.
+              </p>
+            </div>
+
+            <div className="rounded-3xl bg-white/10 p-7">
+              <Wallet size={38} className="text-[#F6C85F]" />
+              <h3 className="mt-5 text-xl font-bold">Pensions</h3>
+              <p className="mt-3 leading-7 text-[#D6E2E2]">
+                Understand how pension arrangements can support income
+                planning for later life.
               </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* INTRODUCTION */}
-      <section id="about" className="bg-white px-6 py-20 sm:px-10">
-        <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-2 md:items-center">
-          <div className="animate-fadeUp">
-            <p className="mb-4 text-sm font-bold uppercase tracking-widest text-coral">
-              Welcome to SiseGidi
-            </p>
-
-            <h2 className="text-3xl font-extrabold leading-tight text-navy sm:text-4xl">
-              Understanding work shouldn't be complicated.
-            </h2>
-          </div>
-
-          <div>
-            <p className="text-lg leading-8 text-muted">
-              Work comes in different forms, and workers face
-              different challenges. But everyone deserves access
-              to clear and useful information about their rights,
-              responsibilities and protection.
-            </p>
-
-            <p className="mt-5 text-lg leading-8 text-muted">
-              SiseGidi makes important work-related information
-              easier to understand, so you can make more informed
-              decisions about your working life.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* WORKER GROUPS */}
-      <section className="bg-sunshine/15 px-6 py-16 sm:px-10">
-        <div className="mx-auto max-w-6xl text-center">
-          <p className="mb-4 text-sm font-bold uppercase tracking-widest text-coral">
-            Work takes many forms
-          </p>
-
-          <h2 className="text-3xl font-extrabold text-navy sm:text-4xl">
-            This space is for you.
-          </h2>
-
-          <p className="mx-auto mt-4 max-w-2xl text-lg leading-8 text-muted">
-            From formal employment to self-employment and platform
-            work, every worker deserves access to useful information.
-          </p>
-        </div>
-      </section>
-
-      {/* SWIPE TO UNDERSTAND */}
-      <section
-        id="swipe-to-understand"
-        className="bg-cream px-6 py-20 sm:px-10 lg:py-24"
-      >
-        <div className="mx-auto max-w-6xl">
-          <div className="mb-10 text-center">
-            <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-sunshine/30 px-4 py-2 text-sm font-bold text-navy">
-              <Sparkles size={16} />
-              SiseGidi learning series
-            </div>
-
-            <h2 className="text-3xl font-extrabold text-navy sm:text-4xl">
-              Swipe to Understand
-            </h2>
-
-            <p className="mx-auto mt-4 max-w-xl text-base leading-7 text-muted sm:text-lg">
-              Important work-related information, explained one
-              slide at a time. Simple, practical and easy to follow.
-            </p>
-          </div>
-
-          <div
-            className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-6"
-            style={{ scrollbarWidth: "thin" }}
-          >
-            {carouselSlides.map((slide) => {
-              const Icon = slide.icon;
-
-              return (
-                <article
-                  key={slide.number}
-                  className="flex min-h-[390px] w-[85vw] max-w-[380px] shrink-0 snap-center flex-col justify-between rounded-[2rem] border border-navy/5 bg-white p-7 shadow-lg sm:min-h-[420px] sm:p-9"
-                >
-                  <div className="flex items-center justify-between gap-3">
-                    <span className="text-xs font-extrabold tracking-widest text-coral">
-                      {slide.category}
-                    </span>
-
-                    <span className="rounded-full bg-navy/5 px-3 py-1 text-xs font-bold text-navy">
-                      {slide.number} / 10
-                    </span>
-                  </div>
-
-                  <div className="py-8">
-                    <div
-                      className={`mb-7 flex h-20 w-20 items-center justify-center rounded-3xl ${slide.color} text-navy`}
-                    >
-                      <Icon size={40} strokeWidth={1.8} />
-                    </div>
-
-                    <h3 className="text-2xl font-extrabold leading-tight text-navy sm:text-3xl">
-                      {slide.title}
-                    </h3>
-
-                    <p className="mt-4 text-base leading-7 text-muted">
-                      {slide.text}
-                    </p>
-
-                    <p className="mt-4 text-sm font-semibold leading-6 text-navy/70">
-                      {slide.detail}
-                    </p>
-                  </div>
-
-                  <div className="h-2 overflow-hidden rounded-full bg-navy/10">
-                    <div
-                      className="h-full rounded-full bg-coral"
-                      style={{
-                        width: `${(Number(slide.number) / 10) * 100}%`,
-                      }}
-                    />
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-
-          <p className="mt-3 text-center text-sm font-medium text-muted">
-            <span className="inline-flex items-center gap-2">
-              <ArrowRight size={16} />
-              Swipe left to explore all 10 slides
+      {/* RESOURCES SECTION */}
+      <section id="resources" className="bg-[#F5F7F3] px-6 py-20 md:px-12 lg:px-20">
+        <div className="mx-auto max-w-7xl">
+          <div className="mx-auto mb-12 max-w-2xl text-center">
+            <span className="text-sm font-bold uppercase tracking-[0.2em] text-[#168B80]">
+              Learn at your own pace
             </span>
-          </p>
-        </div>
-      </section>
 
-      {/* TOPICS */}
-      <section id="topics" className="px-6 py-20 sm:px-10 lg:py-24">
-        <div className="mx-auto max-w-6xl">
-          <div className="mb-12 max-w-2xl">
-            <p className="mb-4 text-sm font-bold uppercase tracking-widest text-coral">
-              Learn and understand
-            </p>
-
-            <h2 className="text-3xl font-extrabold text-navy sm:text-4xl">
-              What would you like to know?
+            <h2 className="mt-4 text-3xl font-extrabold md:text-4xl">
+              Resources for workers.
             </h2>
 
-            <p className="mt-4 text-lg leading-8 text-muted">
-              Explore everyday work-related topics explained in
-              simple language.
-            </p>
-          </div>
-
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {topics.map((topic, index) => {
-              const Icon = topic.icon;
-
-              return (
-                <div
-                  key={topic.title}
-                  className="group animate-fadeUp rounded-3xl border border-navy/5 bg-white p-7 shadow-sm transition duration-300 hover:-translate-y-2 hover:shadow-cardHover"
-                  style={{
-                    animationDelay: `${index * 100}ms`,
-                  }}
-                >
-                  <div
-                    className={`mb-6 flex h-14 w-14 items-center justify-center rounded-2xl ${topic.color} text-navy transition duration-300 group-hover:scale-110`}
-                  >
-                    <Icon size={27} />
-                  </div>
-
-                  <h3 className="text-xl font-bold text-navy">
-                    {topic.title}
-                  </h3>
-
-                  <p className="mt-3 leading-7 text-muted">
-                    {topic.description}
-                  </p>
-
-                  <span className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-coral">
-                    Learning materials coming soon
-                  </span>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* SOCIAL PROTECTION */}
-      <section
-        id="protection"
-        className="bg-teal/20 px-6 py-20 sm:px-10"
-      >
-        <div className="mx-auto grid max-w-6xl items-center gap-10 md:grid-cols-2">
-          <div>
-            <div className="mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-white text-navy shadow-sm">
-              <ShieldCheck size={34} />
-            </div>
-
-            <p className="mb-4 text-sm font-bold uppercase tracking-widest text-navy">
-              Looking beyond today
-            </p>
-
-            <h2 className="text-3xl font-extrabold leading-tight text-navy sm:text-4xl">
-              Your work. Your future. Your protection.
-            </h2>
-          </div>
-
-          <div>
-            <p className="text-lg leading-8 text-navy/80">
-              Social protection helps people manage risks and
-              uncertainty throughout their working lives. This
-              includes protection through pensions, insurance
-              and other forms of support.
-            </p>
-
-            <p className="mt-4 text-lg leading-8 text-navy/80">
-              SiseGidi aims to make these options easier to
-              understand, including those relevant to workers
-              outside traditional employment.
-            </p>
-
-            <a
-              href="#resources"
-              className="mt-7 inline-flex items-center gap-2 rounded-full bg-navy px-7 py-4 font-bold text-white transition hover:-translate-y-1 hover:bg-navy-light"
-            >
-              Explore resources
-              <ArrowRight size={18} />
-            </a>
-          </div>
-        </div>
-      </section>
-
-      {/* RESOURCES */}
-      <section
-        id="resources"
-        className="bg-white px-6 py-20 sm:px-10 lg:py-24"
-      >
-        <div className="mx-auto max-w-6xl">
-          <div className="mb-12">
-            <p className="mb-4 text-sm font-bold uppercase tracking-widest text-coral">
-              Useful information
-            </p>
-
-            <h2 className="text-3xl font-extrabold text-navy sm:text-4xl">
-              Start with the basics.
-            </h2>
-
-            <p className="mt-4 max-w-xl leading-7 text-muted">
-              Practical guides to help you understand important
-              issues in your working life.
+            <p className="mt-4 leading-7 text-[#647078]">
+              We are building a collection of useful materials to make
+              workplace knowledge easier to access.
             </p>
           </div>
 
           <div className="grid gap-6 md:grid-cols-3">
-            {resources.map((resource, index) => {
+            {resources.map((resource) => {
               const Icon = resource.icon;
 
               return (
-                <div
+                <article
                   key={resource.title}
-                  className="animate-fadeUp rounded-3xl border border-navy/5 bg-cream p-7 transition duration-300 hover:-translate-y-2 hover:shadow-cardHover"
-                  style={{
-                    animationDelay: `${index * 120}ms`,
-                  }}
+                  className="rounded-3xl bg-white p-8 shadow-sm"
                 >
-                  <div
-                    className={`mb-6 flex h-16 w-16 items-center justify-center rounded-2xl ${resource.color} text-navy`}
-                  >
-                    <Icon size={30} />
+                  <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#E5F5EF] text-[#168B80]">
+                    <Icon size={28} />
                   </div>
 
-                  <h3 className="text-xl font-bold text-navy">
+                  <h3 className="mt-6 text-xl font-bold">
                     {resource.title}
                   </h3>
 
-                  <p className="mt-3 leading-7 text-muted">
+                  <p className="mt-3 leading-7 text-[#647078]">
                     {resource.description}
                   </p>
 
-                  <span className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-coral">
-                    Guide coming soon
-                    <ArrowRight size={17} />
+                  <span className="mt-6 inline-block rounded-full bg-[#FFF5D9] px-4 py-2 text-xs font-bold text-[#8A681B]">
+                    More materials coming soon
                   </span>
-                </div>
+                </article>
               );
             })}
           </div>
@@ -541,35 +655,50 @@ export default function Home() {
       </section>
 
       {/* CLOSING SECTION */}
-      <section className="bg-navy px-6 py-20 text-center sm:px-10 lg:py-24">
-        <div className="mx-auto max-w-3xl animate-fadeUp">
-          <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-sunshine text-navy">
-            <Users size={32} />
+      <section className="px-6 py-20 md:px-12 lg:px-20">
+        <div className="mx-auto max-w-5xl rounded-[2rem] bg-[#E5F5EF] px-7 py-14 text-center md:px-16">
+          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-white text-[#168B80]">
+            <HeartHandshake size={34} />
           </div>
 
-          <p className="mb-4 text-sm font-bold uppercase tracking-widest text-sunshine">
-            SiseGidi
-          </p>
-
-          <h2 className="text-3xl font-extrabold leading-tight text-white sm:text-5xl">
-            Every worker deserves to know better.
+          <h2 className="mt-7 text-3xl font-extrabold leading-tight md:text-4xl">
+            Your work matters. Your knowledge matters too.
           </h2>
 
-          <p className="mx-auto mt-6 max-w-xl text-lg leading-8 text-white/75">
-            Understanding your rights is a good place to start.
-            Explore, learn and share useful information with
-            other workers.
+          <p className="mx-auto mt-5 max-w-2xl leading-8 text-[#647078]">
+            Wherever and however you work, take the time to understand your
+            rights, your options and the things that affect your well-being.
           </p>
 
           <a
             href="#topics"
-            className="mt-9 inline-flex items-center gap-2 rounded-full bg-sunshine px-8 py-4 font-extrabold text-navy transition duration-300 hover:-translate-y-1 hover:bg-white"
+            className="mt-8 inline-flex items-center gap-2 rounded-full bg-[#168B80] px-7 py-4 font-bold text-white transition hover:bg-[#116F67]"
           >
-            Explore SiseGidi
+            Start exploring
             <ArrowRight size={18} />
           </a>
         </div>
       </section>
-    </div>
+
+      {/* FOOTER */}
+      <footer className="bg-[#142B3B] px-6 py-10 text-white md:px-12 lg:px-20">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-5 text-center md:flex-row md:text-left">
+          <div>
+            <h2 className="text-2xl font-extrabold">SiseGidi</h2>
+            <p className="mt-2 text-sm text-[#C5D2D5]">
+              Work matters. Know your rights.
+            </p>
+          </div>
+
+          <p className="text-sm text-[#C5D2D5]">
+            Making workplace information easier to understand.
+          </p>
+
+          <p className="text-sm text-[#C5D2D5]">
+            © {new Date().getFullYear()} SiseGidi.
+          </p>
+        </div>
+      </footer>
+    </main>
   );
 }
