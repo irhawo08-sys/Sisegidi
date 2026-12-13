@@ -19,14 +19,18 @@ export async function GET() {
   const since = new Date();
   since.setDate(since.getDate() - 30);
 
+  const formatDate = (date: Date) =>
+    date.toISOString().slice(0, 10);
+
   const url = new URL(
-    "https://api.vercel.com/v1/query/web-analytics/visits/count"
+    "https://api.vercel.com/v1/query/web-analytics/visits/aggregate"
   );
 
   url.searchParams.set("projectId", projectId);
   url.searchParams.set("slug", teamSlug);
-  url.searchParams.set("since", since.toISOString());
-  url.searchParams.set("until", until.toISOString());
+  url.searchParams.set("since", formatDate(since));
+  url.searchParams.set("until", formatDate(until));
+  url.searchParams.set("by", "day");
 
   try {
     const response = await fetch(url.toString(), {
@@ -44,19 +48,20 @@ export async function GET() {
     }
 
     const result = await response.json();
+    const rows = Array.isArray(result.data) ? result.data : [];
 
-    return NextResponse.json(
-      {
-        visitors: result.data?.visitors ?? 0,
-        pageViews: result.data?.pageviews ?? 0,
-        period: "last 30 days",
-      },
-      {
-        headers: {
-          "Cache-Control": "public, s-maxage=300, stale-while-revalidate=600",
-        },
-      }
+    const totals = rows.reduce(
+      (sum: { visitors: number; pageViews: number }, row: any) => ({
+        visitors: sum.visitors + (row.visitors ?? 0),
+        pageViews: sum.pageViews + (row.pageviews ?? 0),
+      }),
+      { visitors: 0, pageViews: 0 }
     );
+
+    return NextResponse.json({
+      ...totals,
+      period: "last 30 days",
+    });
   } catch {
     return NextResponse.json(
       { error: "Analytics service unavailable" },
@@ -64,4 +69,3 @@ export async function GET() {
     );
   }
 }
-
