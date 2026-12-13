@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useRef, useState, type TouchEvent } from "react";
+import { useRef, useState, useEffect, type TouchEvent } from "react";
 import Image from "next/image";
 import {
   ArrowLeft,
@@ -19,6 +19,12 @@ import {
   Bike,
   HardHat,
 } from "lucide-react";
+
+type AnalyticsData = {
+  visitors: number;
+  pageViews: number;
+  period: string;
+};
 
 const topics = [
   {
@@ -209,7 +215,49 @@ const carouselSlides = [
 
 export default function Home() {
   const [activeSlide, setActiveSlide] = useState(0);
+  const [analytics, setAnalytics] = useState<AnalyticsData | null>(null);
+  const [analyticsError, setAnalyticsError] = useState(false);
+
   const touchStartX = useRef<number | null>(null);
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    async function loadAnalytics() {
+      try {
+        const response = await fetch("/api/analytics", {
+          cache: "no-store",
+          signal: controller.signal,
+        });
+
+        if (!response.ok) {
+          throw new Error("Unable to load analytics");
+        }
+
+        const data: AnalyticsData = await response.json();
+
+        if (
+          typeof data.visitors !== "number" ||
+          typeof data.pageViews !== "number"
+        ) {
+          throw new Error("Invalid analytics response");
+        }
+
+        setAnalytics(data);
+        setAnalyticsError(false);
+      } catch (error) {
+        if (error instanceof Error && error.name === "AbortError") {
+          return;
+        }
+
+        setAnalyticsError(true);
+      }
+    }
+
+    loadAnalytics();
+
+    return () => controller.abort();
+  }, []);
 
   const nextSlide = () => {
     setActiveSlide((current) =>
@@ -677,6 +725,60 @@ export default function Home() {
             Start exploring
             <ArrowRight size={18} />
           </a>
+        </div>
+      </section>
+
+      {/* SISEGIDI IN NUMBERS */}
+      <section className="bg-[#F1F6F3] px-6 py-16 md:px-12 lg:px-20">
+        <div className="mx-auto max-w-5xl text-center">
+          <span className="text-sm font-bold uppercase tracking-[0.2em] text-[#168B80]">
+            Our growing reach
+          </span>
+
+          <h2 className="mt-4 text-3xl font-extrabold md:text-4xl">
+            SiseGidi in Numbers
+          </h2>
+
+          <p className="mx-auto mt-4 max-w-2xl leading-7 text-[#647078]">
+            Every visit is an opportunity to make workplace information
+            easier to access and understand.
+          </p>
+
+          <div className="mx-auto mt-10 grid max-w-2xl gap-5 sm:grid-cols-2">
+            <div className="rounded-3xl bg-[#153B46] p-8 text-white shadow-sm">
+              <p className="text-4xl font-extrabold tabular-nums md:text-5xl">
+                {analytics ? analytics.visitors.toLocaleString() : "—"}
+              </p>
+
+              <h3 className="mt-3 text-lg font-bold">
+                Visitors
+              </h3>
+
+              <p className="mt-2 text-sm text-[#D6E2E2]">
+                In the last 30 days
+              </p>
+            </div>
+
+            <div className="rounded-3xl bg-[#F6C85F] p-8 text-[#153B46] shadow-sm">
+              <p className="text-4xl font-extrabold tabular-nums md:text-5xl">
+                {analytics ? analytics.pageViews.toLocaleString() : "—"}
+              </p>
+
+              <h3 className="mt-3 text-lg font-bold">
+                Page views
+              </h3>
+
+              <p className="mt-2 text-sm">
+                In the last 30 days
+              </p>
+            </div>
+          </div>
+
+          <p className="mt-6 text-sm text-[#647078]">
+            {analyticsError
+              ? "Statistics are temporarily unavailable. Please check back later."
+              : "Figures are updated automatically. Visitor counts may differ from the number of page views."}
+          </p>
         </div>
       </section>
 
