@@ -667,7 +667,7 @@ export default function Home() {
             </p>
 
             <a
-              href="/learn"
+              href="/insights/social-protection"
               className="mt-8 inline-flex items-center gap-2 rounded-full bg-[#F6C85F] px-6 py-3 font-bold text-[#153B46] transition hover:bg-[#F9D77F]"
             >
               Learn more
@@ -737,7 +737,7 @@ export default function Home() {
                   </p>
 
                   <a
-                    href="/learn"
+                    href="/insights"
                     className="mt-6 inline-flex items-center gap-2 font-bold text-[#168B80] hover:text-[#116F67]"
                   >
                     Read the guide
