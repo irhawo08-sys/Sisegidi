@@ -299,13 +299,12 @@ const lessons = {
 
 type LessonSlug = keyof typeof lessons;
 
-export default async function LessonPage({
+export default function LessonPage({
   params,
 }: {
-  params: Promise<{ slug: string }>;
+  params: { slug: string };
 }) {
-  const { slug } = await params;
-
+  const { slug } = params;
   if (!(slug in lessons)) {
     notFound();
   }
