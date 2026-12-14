@@ -27,10 +27,12 @@ type AnalyticsData = {
   period: string;
 };
 
+
 const topics = [
   {
     icon: BriefcaseBusiness,
     title: "Employment Rights",
+    slug: "employment-relationship",
     description:
       "Understand basic rights at work, employment agreements, working hours and fair treatment.",
     color: "bg-[#E9F2FF]",
@@ -38,6 +40,7 @@ const topics = [
   {
     icon: Wallet,
     title: "Pay and Benefits",
+    slug: "fair-income",
     description:
       "Learn about wages, salary arrangements, leave, benefits and what fair pay should look like.",
     color: "bg-[#FFF1E8]",
@@ -45,6 +48,7 @@ const topics = [
   {
     icon: ShieldCheck,
     title: "Social Protection",
+    slug: "social-protection",
     description:
       "Explore insurance, pensions and other ways workers can protect themselves against life's risks.",
     color: "bg-[#E5F5EF]",
@@ -52,6 +56,7 @@ const topics = [
   {
     icon: HeartHandshake,
     title: "Fair Treatment",
+    slug: "equality-inclusion",
     description:
       "Learn about dignity, respect, equality and fair treatment in different workplaces.",
     color: "bg-[#FFF5D9]",
@@ -59,6 +64,7 @@ const topics = [
   {
     icon: HardHat,
     title: "Workplace Safety",
+    slug: "working-conditions-safety",
     description:
       "Understand workplace risks and the importance of safe and healthy working conditions.",
     color: "bg-[#FCE9ED]",
@@ -66,11 +72,13 @@ const topics = [
   {
     icon: Users,
     title: "Different Kinds of Work",
+    slug: "employment-relationship",
     description:
       "Explore the realities of formal, informal, self-employed and platform-based work.",
     color: "bg-[#EDEBFF]",
   },
 ];
+
 
 const resources = [
   {
