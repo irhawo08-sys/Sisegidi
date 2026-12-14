@@ -625,7 +625,7 @@ export default function Home() {
                   </p>
 
                   <a
-                    href="/learn"
+                    href="/insights"
                     className="mt-6 inline-flex items-center gap-2 font-bold text-[#168B80] hover:text-[#116F67]"
                   >
                     Start learning
@@ -797,7 +797,7 @@ export default function Home() {
           </p>
 
           <a
-            href="/learn"
+            href="/insights"
             className="mt-8 inline-flex items-center gap-2 rounded-full bg-[#168B80] px-7 py-4 font-bold text-white transition hover:bg-[#116F67]"
           >
             Start learning
@@ -877,7 +877,7 @@ export default function Home() {
             <a href="#topics" className="text-[#C5D2D5] transition hover:text-white">
               Explore
             </a>
-            <a href="/learn" className="text-[#F6C85F] transition hover:text-white">
+            <a href="/insights" className="text-[#F6C85F] transition hover:text-white">
               Start Learning
             </a>
             <a href="/feedback" className="inline-flex items-center gap-2 font-semibold text-[#F6C85F] transition hover:text-white">
