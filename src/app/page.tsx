@@ -18,6 +18,7 @@ import {
   Wallet,
   Bike,
   HardHat,
+  MessageSquare,
 } from "lucide-react";
 
 type AnalyticsData = {
@@ -292,6 +293,34 @@ export default function Home() {
 
   return (
     <main className="overflow-hidden bg-[#FFFDF8] text-[#142B3B]">
+      {/* MAIN NAVIGATION */}
+      <nav className="sticky top-0 z-50 border-b border-[#E8EDE8] bg-[#FFFDF8]/95 px-5 py-4 backdrop-blur-md md:px-12 lg:px-20">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4">
+          <a href="/" className="text-2xl font-extrabold tracking-tight text-[#153B46]">
+            SiseGidi<span className="text-[#168B80]">.</span>
+          </a>
+
+          <div className="flex flex-wrap items-center justify-end gap-3 text-sm font-semibold sm:gap-6">
+            <a href="#about" className="hidden transition hover:text-[#168B80] sm:inline">
+              About
+            </a>
+            <a href="#topics" className="hidden transition hover:text-[#168B80] sm:inline">
+              Explore
+            </a>
+            <a href="#resources" className="hidden transition hover:text-[#168B80] sm:inline">
+              Resources
+            </a>
+            <a
+              href="/feedback"
+              className="inline-flex items-center gap-2 rounded-full bg-[#168B80] px-4 py-2.5 text-white transition hover:bg-[#116F67] sm:px-5"
+            >
+              <MessageSquare size={16} />
+              Feedback
+            </a>
+          </div>
+        </div>
+      </nav>
+
       {/* HERO SECTION */}
       <section className="relative overflow-hidden bg-[#F1F6F3] px-6 py-16 md:px-12 lg:px-20 lg:py-24">
         <div className="mx-auto grid max-w-7xl items-center gap-12 md:grid-cols-2">
@@ -702,6 +731,36 @@ export default function Home() {
         </div>
       </section>
 
+      {/* FEEDBACK INVITATION */}
+      <section className="px-6 py-16 md:px-12 lg:px-20">
+        <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-7 rounded-[2rem] border border-[#DCEBE4] bg-[#F1F6F3] p-8 text-center md:flex-row md:p-12 md:text-left">
+          <div className="max-w-2xl">
+            <span className="text-sm font-bold uppercase tracking-[0.2em] text-[#168B80]">
+              Your voice matters
+            </span>
+
+            <h2 className="mt-4 text-3xl font-extrabold">
+              Help us make SiseGidi better.
+            </h2>
+
+            <p className="mt-4 leading-7 text-[#647078]">
+              Have you found something useful? Is there something we could
+              explain better? Share your experience or suggest topics you
+              would like us to cover.
+            </p>
+          </div>
+
+          <a
+            href="/feedback"
+            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-[#168B80] px-7 py-4 font-bold text-white transition hover:bg-[#116F67]"
+          >
+            <MessageSquare size={19} />
+            Share your feedback
+            <ArrowRight size={18} />
+          </a>
+        </div>
+      </section>
+
       {/* CLOSING SECTION */}
       <section className="px-6 py-20 md:px-12 lg:px-20">
         <div className="mx-auto max-w-5xl rounded-[2rem] bg-[#E5F5EF] px-7 py-14 text-center md:px-16">
@@ -784,7 +843,7 @@ export default function Home() {
 
       {/* FOOTER */}
       <footer className="bg-[#142B3B] px-6 py-10 text-white md:px-12 lg:px-20">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-5 text-center md:flex-row md:text-left">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 text-center md:flex-row md:text-left">
           <div>
             <h2 className="text-2xl font-extrabold">SiseGidi</h2>
             <p className="mt-2 text-sm text-[#C5D2D5]">
@@ -792,9 +851,18 @@ export default function Home() {
             </p>
           </div>
 
-          <p className="text-sm text-[#C5D2D5]">
-            Making workplace information easier to understand.
-          </p>
+          <div className="flex flex-wrap items-center justify-center gap-5 text-sm">
+            <a href="#about" className="text-[#C5D2D5] transition hover:text-white">
+              About
+            </a>
+            <a href="#topics" className="text-[#C5D2D5] transition hover:text-white">
+              Explore
+            </a>
+            <a href="/feedback" className="inline-flex items-center gap-2 font-semibold text-[#F6C85F] transition hover:text-white">
+              <MessageSquare size={16} />
+              Share Feedback
+            </a>
+          </div>
 
           <p className="text-sm text-[#C5D2D5]">
             © {new Date().getFullYear()} SiseGidi.
