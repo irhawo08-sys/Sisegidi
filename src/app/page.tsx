@@ -311,6 +311,13 @@ export default function Home() {
               Resources
             </a>
             <a
+              href="/learn"
+              className="inline-flex items-center gap-2 rounded-full border border-[#168B80] px-4 py-2.5 text-[#168B80] transition hover:bg-[#E5F5EF]"
+            >
+              <BookOpen size={16} />
+              Start Learning
+            </a>
+            <a
               href="/feedback"
               className="inline-flex items-center gap-2 rounded-full bg-[#168B80] px-4 py-2.5 text-white transition hover:bg-[#116F67] sm:px-5"
             >
@@ -610,10 +617,10 @@ export default function Home() {
                   </p>
 
                   <a
-                    href="#resources"
+                    href="/learn"
                     className="mt-6 inline-flex items-center gap-2 font-bold text-[#168B80] hover:text-[#116F67]"
                   >
-                    Explore resources
+                    Start learning
                     <ArrowRight size={17} />
                   </a>
                 </article>
@@ -652,7 +659,7 @@ export default function Home() {
             </p>
 
             <a
-              href="#topics"
+              href="/learn"
               className="mt-8 inline-flex items-center gap-2 rounded-full bg-[#F6C85F] px-6 py-3 font-bold text-[#153B46] transition hover:bg-[#F9D77F]"
             >
               Learn more
@@ -695,7 +702,7 @@ export default function Home() {
             </h2>
 
             <p className="mt-4 leading-7 text-[#647078]">
-              We are building a collection of useful materials to make
+              Explore useful guides and learning materials designed to make
               workplace knowledge easier to access.
             </p>
           </div>
@@ -721,9 +728,13 @@ export default function Home() {
                     {resource.description}
                   </p>
 
-                  <span className="mt-6 inline-block rounded-full bg-[#FFF5D9] px-4 py-2 text-xs font-bold text-[#8A681B]">
-                    More materials coming soon
-                  </span>
+                  <a
+                    href="/learn"
+                    className="mt-6 inline-flex items-center gap-2 font-bold text-[#168B80] hover:text-[#116F67]"
+                  >
+                    Read the guide
+                    <ArrowRight size={17} />
+                  </a>
                 </article>
               );
             })}
@@ -778,10 +789,10 @@ export default function Home() {
           </p>
 
           <a
-            href="#topics"
+            href="/learn"
             className="mt-8 inline-flex items-center gap-2 rounded-full bg-[#168B80] px-7 py-4 font-bold text-white transition hover:bg-[#116F67]"
           >
-            Start exploring
+            Start learning
             <ArrowRight size={18} />
           </a>
         </div>
@@ -857,6 +868,9 @@ export default function Home() {
             </a>
             <a href="#topics" className="text-[#C5D2D5] transition hover:text-white">
               Explore
+            </a>
+            <a href="/learn" className="text-[#F6C85F] transition hover:text-white">
+              Start Learning
             </a>
             <a href="/feedback" className="inline-flex items-center gap-2 font-semibold text-[#F6C85F] transition hover:text-white">
               <MessageSquare size={16} />
