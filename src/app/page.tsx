@@ -27,7 +27,6 @@ type AnalyticsData = {
   period: string;
 };
 
-
 const topics = [
   {
     icon: BriefcaseBusiness,
@@ -78,7 +77,6 @@ const topics = [
     color: "bg-[#EDEBFF]",
   },
 ];
-
 
 const resources = [
   {
@@ -319,7 +317,7 @@ export default function Home() {
               Resources
             </a>
             <a
-              href={`/insights/${topic.slug}`}
+              href="/insights"
               className="inline-flex items-center gap-2 rounded-full border border-[#168B80] px-4 py-2.5 text-[#168B80] transition hover:bg-[#E5F5EF]"
             >
               <BookOpen size={16} />
@@ -625,7 +623,7 @@ export default function Home() {
                   </p>
 
                   <a
-                    href="/insights"
+                    href={`/insights/${topic.slug}`}
                     className="mt-6 inline-flex items-center gap-2 font-bold text-[#168B80] hover:text-[#116F67]"
                   >
                     Start learning
